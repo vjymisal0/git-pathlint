@@ -2,6 +2,8 @@
 
 Catch filenames that can break a Git checkout on Windows or macOS.
 
+[Source on GitHub](https://github.com/vjymisal0/git-pathlint) · [Report an issue](https://github.com/vjymisal0/git-pathlint/issues)
+
 If a pull request adds `src/button.tsx` next to `src/Button.tsx`, Linux can keep both files. A teammate on a case-insensitive filesystem may see just one. **git-pathlint** checks the names recorded by Git, so you can find the conflict before anyone checks out the branch.
 
 ```sh

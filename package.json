@@ -1,9 +1,17 @@
 {
   "name": "git-pathlint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Catch case collisions, Unicode filename conflicts and Windows-incompatible paths in a Git index or commit before checkout fails.",
   "license": "MIT",
   "author": "vjymisal0 (https://github.com/vjymisal0)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vjymisal0/git-pathlint.git"
+  },
+  "homepage": "https://github.com/vjymisal0/git-pathlint#readme",
+  "bugs": {
+    "url": "https://github.com/vjymisal0/git-pathlint/issues"
+  },
   "keywords": [
     "git",
     "filenames",
