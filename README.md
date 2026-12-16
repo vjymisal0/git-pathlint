@@ -2,6 +2,11 @@
 
 Catch filenames that can break a Git checkout on Windows or macOS.
 
+[![npm version](https://img.shields.io/npm/v/git-pathlint.svg)](https://www.npmjs.com/package/git-pathlint)
+[![npm downloads](https://img.shields.io/npm/dm/git-pathlint.svg)](https://www.npmjs.com/package/git-pathlint)
+[![CI](https://github.com/vjymisal0/git-pathlint/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/git-pathlint/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [Source on GitHub](https://github.com/vjymisal0/git-pathlint) · [Report an issue](https://github.com/vjymisal0/git-pathlint/issues)
 
 If a pull request adds `src/button.tsx` next to `src/Button.tsx`, Linux can keep both files. A teammate on a case-insensitive filesystem may see just one. **git-pathlint** checks the names recorded by Git, so you can find the conflict before anyone checks out the branch.
@@ -122,3 +127,7 @@ This is a portability check. It approximates name comparison with Unicode NFC no
 ## License
 
 MIT
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0).
