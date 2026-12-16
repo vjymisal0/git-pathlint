@@ -1,0 +1,43 @@
+{
+  "name": "git-pathlint",
+  "version": "1.0.0",
+  "description": "Catch case collisions, Unicode filename conflicts and Windows-incompatible paths in a Git index or commit before checkout fails.",
+  "license": "MIT",
+  "author": "vjymisal0 (https://github.com/vjymisal0)",
+  "keywords": [
+    "git",
+    "filenames",
+    "path-lint",
+    "case-sensitive",
+    "case-insensitive",
+    "windows",
+    "macos",
+    "unicode",
+    "cross-platform",
+    "pre-commit",
+    "ci",
+    "cli"
+  ],
+  "type": "commonjs",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "git-pathlint": "bin/git-pathlint.js"
+  },
+  "files": [
+    "bin/git-pathlint.js",
+    "index.js",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/git-pathlint.js"
+  },
+  "funding": [
+    { "type": "github", "url": "https://github.com/sponsors/vjymisal0" },
+    { "type": "buymeacoffee", "url": "https://buymeacoffee.com/vjymisal0" }
+  ]
+}
