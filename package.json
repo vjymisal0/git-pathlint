@@ -1,6 +1,6 @@
 {
   "name": "git-pathlint",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Catch case collisions, Unicode filename conflicts and Windows-incompatible paths in a Git index or commit before checkout fails.",
   "license": "MIT",
   "author": {
