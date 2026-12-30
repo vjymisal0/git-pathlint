@@ -76,6 +76,7 @@ To inspect a commit even when your computer cannot check it out, use a bare clon
 | --- | --- |
 | `git-pathlint` | All paths in the index, excluding untracked files |
 | `git-pathlint --ref HEAD` | Files in a commit, tag or tree |
+| `git-pathlint --ref HEAD:docs` | Files in one folder of a commit, with paths relative to that folder |
 | `git-pathlint --since HEAD` | The index, with findings already present in `HEAD` hidden |
 | `git-pathlint --stdin` | One UTF-8 path per line, with LF or CRLF endings |
 | `git-pathlint --stdin -z` | NUL-separated paths, including filenames with embedded newlines |

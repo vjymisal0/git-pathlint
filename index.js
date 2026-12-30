@@ -51,7 +51,9 @@ function collisionCode(paths) {
   return paths.every(path => path.toLowerCase() === lower) ? 'case-collision' : 'unicode-collision';
 }
 
-function lintPaths(paths, { baseline, maxPath } = {}) {
+function lintPaths(paths, options = {}) {
+  if (options === null) throw new TypeError('Expected an options object, or nothing.');
+  const { baseline, maxPath } = options;
   if (maxPath !== undefined && (!Number.isSafeInteger(maxPath) || maxPath < 1)) {
     throw new RangeError('maxPath must be a positive safe integer.');
   }

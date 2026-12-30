@@ -48,7 +48,9 @@ function decode(bytes, nul) {
 
 function treePaths(ref) {
   if (!ref.trim() || ref.startsWith('-')) throw new Error('Expected a Git revision or tree ID.');
-  const tree = git('rev-parse', '--verify', '--end-of-options', `${ref}^{tree}`).toString().trim();
+  // Resolve the name first. In HEAD:docs^{tree}, Git reads ^{tree} as part of the folder name.
+  const object = git('rev-parse', '--verify', '--end-of-options', ref).toString().trim();
+  const tree = git('rev-parse', '--verify', '--end-of-options', `${object}^{tree}`).toString().trim();
   return decode(git('ls-tree', '-r', '-z', '--full-tree', '--name-only', tree, '--'), true);
 }
 
@@ -56,7 +58,8 @@ function indexPaths() {
   if (git('rev-parse', '--is-inside-work-tree').toString().trim() !== 'true') {
     throw new Error('No working tree. Use --ref HEAD to inspect a bare repository.');
   }
-  return decode(git('ls-files', '--cached', '--full-name', '-z', '--', ':/'), true);
+  // GIT_LITERAL_PATHSPECS would make ":/" match nothing, and an empty list passes.
+  return decode(git('--no-literal-pathspecs', 'ls-files', '--cached', '--full-name', '-z', '--', ':/'), true);
 }
 
 function quote(path, code) {

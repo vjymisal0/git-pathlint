@@ -125,3 +125,27 @@ test('compares complete Git trees without requiring a checkout', t => {
   assert.equal(run(['--ref', head, '--since', head], '', cwd).status, 0);
   assert.equal(run([], '', cwd).status, 2);
 });
+
+test('reads the whole index when Git is set to treat pathspecs literally', t => {
+  const { cwd, git, tree } = fixture(t);
+  git(['read-tree', tree(['Icon.js', 'icon.js'])]);
+  const result = spawnSync(process.execPath, [bin, '--json'], {
+    cwd, env: { ...env, GIT_LITERAL_PATHSPECS: '1' }, encoding: 'utf8', windowsHide: true,
+  });
+  assert.equal(result.status, 1, result.stderr);
+  assert.equal(JSON.parse(result.stdout).checked, 2);
+});
+
+test('accepts a folder of a commit as a tree', t => {
+  const { cwd, git, tree } = fixture(t, true);
+  const docs = tree(['Icon.js', 'icon.js']);
+  const root = git(['mktree', '-z'], `040000 tree ${docs}\tdocs\0`);
+  const commit = git(['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+    'commit-tree', root, '-m', 'Fixture']);
+  git(['update-ref', 'HEAD', commit]);
+  const result = run(['--ref', 'HEAD:docs', '--json'], '', cwd);
+  assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout).issues.map(i => i.paths), [['Icon.js', 'icon.js']]);
+  assert.equal(run(['--ref', 'HEAD:docs', '--since', 'HEAD:docs'], '', cwd).status, 0);
+  assert.equal(run(['--ref', 'HEAD:docs/Icon.js'], '', cwd).status, 2);
+});

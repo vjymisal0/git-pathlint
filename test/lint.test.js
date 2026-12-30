@@ -112,3 +112,8 @@ test('rejects invalid input instead of silently converting paths', () => {
     assert.throws(() => lintPaths([], { maxPath }), RangeError);
   }
 });
+
+test('names the problem when the options are null', () => {
+  assert.throws(() => lintPaths([], null), { name: 'TypeError', message: /^Expected an options object/ });
+  assert.equal(lintPaths(['a'], undefined).checked, 1);
+});

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+- Read the whole index when `GIT_LITERAL_PATHSPECS` is set. The check used to see no paths and pass.
+- Accept a folder of a commit, such as `HEAD:docs`, and a commit search, such as `:/message`, in `--ref` and `--since`. Both stopped with "Needed a single revision".
+- Give a clear error when the options of `lintPaths` are `null`.
+- Link the new website, https://git-pathlint.vijaymisal.tech, from the npm page.
+
 ## 1.0.2
 
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0) and list `funding` URLs in the same form as the other packages.
